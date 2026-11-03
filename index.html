@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Разработанные проекты — YouTube Summarizer, LiveClasses AI Agent, Kufar PC Monitor</title>
-  <meta name="description" content="Портфолио реализованных проектов: суммаризатор YouTube-видео, Telegram-агент расписания LiveClasses на Cloudflare и мониторинг объявлений Kufar с оценкой цена/качество." />
+  <title>Разработанные проекты — YouTube Summarizer, LiveClasses AI Agent, Kufar PC Monitor, Кварта</title>
+  <meta name="description" content="Портфолио реализованных проектов: суммаризатор YouTube-видео, Telegram-агент расписания LiveClasses на Cloudflare, мониторинг объявлений Kufar с оценкой цена/качество и лендинг мастерской по обжарке кофе «Кварта» с формой заявки." />
   <meta name="color-scheme" content="dark light" />
   <style>
     :root {
@@ -526,6 +526,7 @@
         <a href="#project-1">YouTube&nbsp;Summarizer</a>
         <a href="#project-2">LiveClasses&nbsp;Agent</a>
         <a href="#project-3">Kufar&nbsp;PC&nbsp;Monitor</a>
+        <a href="#project-4">Кварта&nbsp;&mdash;&nbsp;кофе</a>
         <a href="#stack">Технологии</a>
         <a href="#environments">Среды разработки</a>
       </nav>
@@ -913,6 +914,113 @@
             </div>
           </article>
 
+          <!-- 4 -->
+          <article class="project" id="project-4" aria-labelledby="project-4-title">
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-index" aria-hidden="true">4</span>
+                <h3 id="project-4-title">Кварта — лендинг мастерской по обжарке кофе</h3>
+                <div class="badges">
+                  <span class="badge live">Live demo</span>
+                  <span class="badge">Next.js</span>
+                  <span class="badge">Vercel</span>
+                </div>
+              </div>
+
+              <p>
+                Лендинг для маленькой кофейной мастерской «Кварта» в Минске: обжаривают
+                партиями по 5 кг с 2019 года, основатели — бывшие бариста Аня и Дмитрий.
+                Основной посыл — свежесть: зерно приходит к клиенту на 1–3 день после
+                обжарки (обжарка по четвергам, развоз по пятницам). Главная цель сайта —
+                заявка на подписку или разовый заказ; менеджер перезванивает и оформляет
+                заказ вручную.
+              </p>
+
+              <p class="role">
+                Схема решения: <strong>Реклама (Instagram / Яндекс) &rarr; Лендинг &rarr;
+                Форма заявки &rarr; POST /api/lead &rarr; Менеджер &rarr; Звонок и оформление заказа</strong>.
+                Корзины и онлайн-оплаты нет — всё оформляется через звонок менеджера.
+              </p>
+
+              <div class="block">
+                <h4>Как это работает</h4>
+                <ul class="flow">
+                  <li>Реклама в Instagram и Яндексе</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Лендинг «Кварта»: ассортимент, цены, условия доставки</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Форма заявки: имя, телефон, интерес, комментарий</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>POST /api/lead — приём заявки с валидацией</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Менеджер перезванивает и оформляет заказ</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Реализовано</h4>
+                <ul class="features">
+                  <li>Информация о мастерской: обжарка партиями по 5 кг с 2019 года, основатели — бывшие бариста, обжарка по четвергам, развоз по пятницам.</li>
+                  <li>Акцент на свежести: зерно доставляется на 1–3 день после обжарки — главное преимущество мастерской.</li>
+                  <li>Ассортимент с ценами: Эфиопия Иргачеффе (32 BYN), Колумбия Уила (29 BYN), Бразилия Серрадо (26 BYN), дрип-пакеты (18 BYN), подписка 2 пачки по 250 г — 54 BYN/мес.</li>
+                  <li>Условия доставки и самовывоза: Минск, ул. Короля, 9; пн–пт 8:00–20:00, сб–вс 10:00–18:00; доставка по пятницам, от 50 BYN бесплатно.</li>
+                  <li>Форма заявки: имя, телефон, что интересует (подписка / разовый заказ / вопрос), комментарий.</li>
+                  <li>Валидация белорусского телефона с понятной подсказкой при ошибке ввода.</li>
+                  <li>Защита от дублей: повторная отправка того же номера в течение 10 минут не создаёт вторую заявку (включая двойное нажатие кнопки).</li>
+                  <li>Отслеживание источника заявки для менеджера: из какой рекламы, с какого объявления и со страницы пришёл клиент.</li>
+                  <li>Обработка ошибок отправки: пользователь видит понятное сообщение, что произошло и что делать.</li>
+                  <li>Эндпоинт <code class="path">POST /api/lead</code> для приёма заявок; заявки сохраняются локально (файл / SQLite) для надёжности без внешних баз.</li>
+                  <li>Open Graph превью для мессенджеров: картинка, заголовок и описание при публикации ссылки.</li>
+                  <li>Адаптивная вёрстка под мобильный трафик — основная аудитория заходит с телефона.</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Технологии</h4>
+                <div class="chips">
+                  <span class="chip">Next.js</span>
+                  <span class="chip">Vercel</span>
+                  <span class="chip">POST /api/lead (формы заявок)</span>
+                  <span class="chip">Валидация телефона BY</span>
+                  <span class="chip">Защита от дублей 10 мин</span>
+                  <span class="chip">SQLite / файл для заявок</span>
+                  <span class="chip">Open Graph</span>
+                  <span class="chip">Адаптивная вёрстка</span>
+                </div>
+              </div>
+
+              <div class="block">
+                <h4>Выгода для бизнеса</h4>
+                <div class="biz">
+                  <span class="ico" aria-hidden="true">💰</span>
+                  <p>
+                    Лендинг без корзины и онлайн-оплаты: заявки приходят менеджеру, который
+                    перезванивает и оформляет заказ — нет расходов на эквайринг и сложную
+                    корзину, а защита от дублей не спамит менеджера повторными заявками.
+                  </p>
+                </div>
+              </div>
+
+              <p class="note">
+                Проект разрабатывался под конкретного клиента — мастерскую по обжарке кофе
+                «Кварта» в Минске. Тон тёплый и простой, без пафоса и «премиального»
+                глянца, рассчитан на аудиторию 25–45 лет, заходящую с телефона по рекламе
+                в Instagram и Яндексе. Фото подобраны с бесплатной лицензии, логотип
+                выполнен текстом.
+              </p>
+
+              <div class="actions">
+                <a class="btn primary" href="https://kvarta-landing-dtyzbw6hr-fatum13s-projects.vercel.app/" target="_blank" rel="noopener">
+                  <span class="ico" aria-hidden="true">▶</span>
+                  Открыть демо
+                </a>
+                <a class="btn" href="#stack">
+                  <span class="ico" aria-hidden="true">≡</span>
+                  Общий стек проектов
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
