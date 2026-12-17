@@ -167,6 +167,14 @@
       color: var(--muted);
       font-size: clamp(1rem, 1.6vw, 1.1rem);
     }
+
+    .hero .contact-link { margin-top: 20px; }
+
+    .contact-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     /* ---------- stats ---------- */
     .stats {
       display: grid;
@@ -548,6 +556,9 @@
           мониторинга объявлений Kufar с извлечением характеристик ПК и оценкой «цена/качество»,
           лендинг кофейной мастерской «Кварта» с формой заявки и мониторинг заказов на компьютерные услуги на Kufar.
         </p>
+        <a class="btn primary contact-link" href="https://t.me/neiro_fatum" target="_blank" rel="noopener">
+          Написать мне в Telegram
+        </a>
         <ul class="stats">
           <li><strong>5</strong><span>реализованных проектов</span></li>
           <li><strong>Gemini 2.5 Flash + Flash-Lite</strong><span>LLM в двух проектах</span></li>
@@ -1262,6 +1273,7 @@
 
   <footer class="site-footer">
     <div class="wrap row">
+      <a class="contact-link" href="https://t.me/neiro_fatum" target="_blank" rel="noopener">Telegram · @neiro_fatum</a>
       <p style="margin:0">
         Проекты портфолио: YouTube Summarizer, LiveClasses AI Agent, Kufar PC Monitor, «Кварта» и Kufar Computer Services Monitor.
       </p>
