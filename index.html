@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Разработанные проекты — YouTube Summarizer, LiveClasses AI Agent, Kufar PC Monitor, Кварта, Kufar Computer Services Monitor</title>
-  <meta name="description" content="Портфолио из пяти проектов: суммаризатор YouTube, Telegram-агент LiveClasses, мониторинг объявлений о ПК, лендинг кофейной мастерской «Кварта» и мониторинг заказов на компьютерные услуги на Kufar." />
+  <title>Разработанные проекты — Кварта, LiveClasses AI Agent, YouTube Summarizer, Computer Services Monitor, Kufar PC Monitor</title>
+  <meta name="description" content="Портфолио из пяти проектов: лендинг кофейной мастерской «Кварта», Telegram-агент LiveClasses, суммаризатор YouTube, мониторинг заказов на компьютерные услуги и мониторинг объявлений о ПК." />
   <meta name="color-scheme" content="dark light" />
   <style>
     :root {
@@ -531,11 +531,11 @@
         <span>PageWithProjects</span>
       </div>
       <nav class="nav" aria-label="Навигация по проектам">
-        <a href="#project-1">YouTube&nbsp;Summarizer</a>
-        <a href="#project-2">LiveClasses&nbsp;Agent</a>
-        <a href="#project-3">Kufar&nbsp;PC&nbsp;Monitor</a>
         <a href="#project-4">Кварта&nbsp;&mdash;&nbsp;кофе</a>
-        <a href="#project-5">Kufar&nbsp;Услуги</a>
+        <a href="#project-2">LiveClasses&nbsp;Agent</a>
+        <a href="#project-1">YouTube&nbsp;Summarizer</a>
+        <a href="#project-5">Поиск&nbsp;заказов</a>
+        <a href="#project-3">Kufar&nbsp;PC&nbsp;Monitor</a>
         <a href="#stack">Технологии</a>
         <a href="#environments">Среды разработки</a>
       </nav>
@@ -551,10 +551,11 @@
       <div class="wrap">
         <h1 id="hero-title">Разработанные проекты: <span class="grad">AI, Cloudflare и автоматизация данных</span></h1>
         <p class="lead">
-          Пять реализованных проектов: суммаризация YouTube-видео на основе субтитров с помощью LLM,
-          Telegram-агент расписания бесплатных онлайн-трансляций на Cloudflare Workers, система
-          мониторинга объявлений Kufar с извлечением характеристик ПК и оценкой «цена/качество»,
-          лендинг кофейной мастерской «Кварта» с формой заявки и мониторинг заказов на компьютерные услуги на Kufar.
+          Пять реализованных проектов: лендинг кофейной мастерской «Кварта» с формой заявки,
+          Telegram-агент расписания бесплатных онлайн-трансляций на Cloudflare Workers,
+          суммаризация YouTube-видео на основе субтитров с помощью LLM, мониторинг заказов на
+          компьютерные услуги и система мониторинга объявлений Kufar с извлечением характеристик ПК
+          и оценкой «цена/качество».
         </p>
         <a class="btn primary contact-link" href="https://t.me/neiro_fatum" target="_blank" rel="noopener">
           Написать мне в Telegram
@@ -579,359 +580,10 @@
 
         <div class="projects">
           <!-- 1 -->
-          <article class="project" id="project-1" aria-labelledby="project-1-title">
-            <div class="project-body">
-              <div class="project-head">
-                <span class="project-index" aria-hidden="true">1</span>
-                <h3 id="project-1-title">YouTube Summarizer</h3>
-                <div class="badges">
-                  <span class="badge live">Live demo</span>
-                  <span class="badge">Next.js</span>
-                  <span class="badge">Gemini 2.5 Flash</span>
-                </div>
-              </div>
-
-              <p>
-                Веб-сервис суммаризации YouTube-видео: пользователь вставляет ссылку на ролик,
-                сервис получает субтитры видео через сервис <strong>Supadata</strong> и на их основе
-                формирует подытоженное содержание этого видео с помощью модели
-                <strong>Gemini 2.5 Flash</strong>.
-              </p>
-
-              <div class="block">
-                <h4>Как это работает</h4>
-                <ul class="flow">
-                  <li>Ссылка на YouTube</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Supadata: субтитры</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Gemini 2.5 Flash</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Краткое содержание + ключевые моменты</li>
-                </ul>
-              </div>
-
-              <div class="block">
-                <h4>Реализовано</h4>
-                <ul class="features">
-                  <li>Разбор ссылок разных форматов (<code class="path">youtube.com/watch</code>, <code class="path">youtu.be</code>) с извлечением идентификатора видео.</li>
-                  <li>Получение субтитров через Supadata API с таймаутом 30 секунд и поддержкой разных форматов ответа (строка или массив сегментов).</li>
-                  <li>Промпт, требующий строгий JSON: краткое содержание (до 50 слов) и ключевые моменты с временны́ми метками.</li>
-                  <li>Повторные попытки при перегрузке модели (ошибка 503) с экспоненциальной задержкой.</li>
-                  <li>Защищённый JWT-токеном API-эндпоинт <code class="path">/api/summarize</code> (часть системы аккаунтов) и служебный <code class="path">/api/status</code>.</li>
-                  <li>Юнит-тесты на Vitest и аналитика Vercel Analytics.</li>
-                </ul>
-              </div>
-
-              <div class="block">
-                <h4>Реализовано, но не активировано в текущем демо</h4>
-                <ul class="features inactive">
-                  <li><span class="pill">не активно</span>Регистрация и вход через Supabase: 5 кредитов при первом обращении и списание 1 кредита за успешный запрос суммаризации.</li>
-                  <li><span class="pill">не активно</span>История суммаризаций пользователя в базе данных и отображение остатка кредитов в интерфейсе.</li>
-                </ul>
-                <p class="block-hint">
-                  Функционал реализован в кодовой базе (Supabase Auth, таблицы
-                  <code class="path">profiles</code> и <code class="path">user_summaries</code>,
-                  проверка JWT в API), но в текущем демо намеренно отключён — чтобы наглядно
-                  показать работоспособность сервиса без регистрации. В самом интерфейсе это
-                  заявлено бейджами «Бесплатно», «Без регистрации», «Любой язык видео».
-                </p>
-              </div>
-
-              <div class="block">
-                <h4>Технологии</h4>
-                <div class="chips">
-                  <span class="chip">Next.js 15</span>
-                  <span class="chip">React 18</span>
-                  <span class="chip">TypeScript</span>
-                  <span class="chip">Tailwind CSS 4</span>
-                  <span class="chip">Radix UI</span>
-                  <span class="chip">Supabase (Auth + Postgres)</span>
-                  <span class="chip">Supadata JS SDK</span>
-                  <span class="chip">Google Generative AI — Gemini 2.5 Flash</span>
-                  <span class="chip">Vercel</span>
-                  <span class="chip">Vitest</span>
-                </div>
-              </div>
-
-              <div class="block">
-                <h4>Выгода для бизнеса</h4>
-                <div class="biz">
-                  <span class="ico" aria-hidden="true">💰</span>
-                  <p>
-                    Хостинг — бесплатный тариф Vercel, ИИ — дешёвая модель Gemini Flash:
-                    себестоимость одного саммари — доли цента вместо десятков минут просмотра видео,
-                    а кредитная система ограничивает расходы и готова к монетизации.
-                  </p>
-                </div>
-              </div>
-
-              <p class="note">
-                Сервис в текущем демо работает <strong>без регистрации</strong>: вход в аккаунт
-                и списание кредитов не активированы, чтобы можно было сразу проверить суммаризацию.
-                Код системы аккаунтов и истории запросов остаётся в проекте и включается
-                активацией соответствующих проверок.
-              </p>
-
-              <div class="actions">
-                <a class="btn primary" href="https://you-tube-summarizer-six.vercel.app/" target="_blank" rel="noopener">
-                  <span class="ico" aria-hidden="true">▶</span>
-                  Открыть демо
-                </a>
-                <a class="btn" href="#stack">
-                  <span class="ico" aria-hidden="true">≡</span>
-                  Общий стек проектов
-                </a>
-              </div>
-            </div>
-          </article>
-          <!-- 2 -->
-          <article class="project" id="project-2" aria-labelledby="project-2-title">
-            <div class="project-body">
-              <div class="project-head">
-                <span class="project-index" aria-hidden="true">2</span>
-                <h3 id="project-2-title">LiveClasses AI Agent — Telegram-бот расписания трансляций</h3>
-                <div class="badges">
-                  <span class="badge bot">Telegram bot</span>
-                  <span class="badge cloud">Cloudflare Workers</span>
-                  <span class="badge">Cron Triggers</span>
-                </div>
-              </div>
-
-              <p>
-                По заданному таймеру агент выполняет действие и сообщает информацию в Telegram:
-                раз в день он анализирует график бесплатных онлайн-трансляций на
-                <a href="https://liveclasses.ru/" target="_blank" rel="noopener">liveclasses.ru</a>,
-                забирает расписание трансляций к себе в базу данных, а дальше либо пользователь
-                спрашивает в боте о трансляциях, которые ему интересны, либо бот сам присылает
-                уведомление о начале трансляции за 15 минут до её начала.
-              </p>
-
-              <p class="role">
-                Схема решения: <strong>Backend в облаке на Cloudflare по таймеру &rarr; Frontend в Telegram-боте</strong>.
-                Пользовательского веб-интерфейса нет — весь фронтенд вынесен в Telegram-бота.
-              </p>
-
-              <div class="block">
-                <h4>Архитектура и поток данных</h4>
-                <ul class="flow">
-                  <li>Cloudflare Cron (23:55 МСК)</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Парсинг liveclasses.ru</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Cloudflare D1</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Telegram Bot (webhook)</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Ответы и уведомления</li>
-                </ul>
-              </div>
-
-              <div class="block">
-                <h4>Реализовано</h4>
-                <ul class="features">
-                  <li>Ежедневный сбор расписания бесплатных онлайн-трансляций на «завтра» по Cron <code class="path">55 20 * * *</code>: очистка таблицы <code class="path">broadcasts</code> и запись актуального графика.</li>
-                  <li>Планировщик каждую минуту по Cron <code class="path">* * * * *</code>: поиск трансляций, начинающихся ровно через 15 минут, и рассылка уведомлений всем подписчикам.</li>
-                  <li>Хранение данных в Cloudflare D1: таблица <code class="path">broadcasts</code> (название мастер-класса, время начала, автор, ссылка) и таблица <code class="path">users</code> (chat_id подписчиков).</li>
-                  <li>Telegram-бот как пользовательский фронтенд: приём обновлений через webhook и автоматическое сохранение <code class="path">chat_id</code> при первом обращении.</li>
-                  <li>Чат-бот отвечает на любые вопросы по расписанию: вопрос пользователя и контекст из D1 передаются в Gemini 2.5 Flash-Lite.</li>
-                  <li>Служебная команда «тест» — присылает случайное напоминание о трансляции для проверки генерации сообщений и выборки из БД.</li>
-                  <li>Конфигурация секретов и привязок: <code class="path">TELEGRAM_BOT_TOKEN</code>, <code class="path">GEMINI_API_KEY</code>, binding <code class="path">DB</code> для D1.</li>
-                  <li>Парсинг HTML расписания через cheerio: поиск блока «завтра» по заголовку расписания и извлечение названия, времени, автора и ссылки мастер-класса.</li>
-                  <li>Ручные точки запуска для отладки и повторного прогона: <code class="path">/trigger-parse</code> и <code class="path">/trigger-notify</code>; локальная разработка через <code class="path">wrangler dev</code> и ручной вызов Cron (<code class="path">/__scheduled</code>).</li>
-                  <li>Юнит-тесты на Vitest с пулом воркеров Cloudflare (<code class="path">@cloudflare/vitest-pool-workers</code>) для логики работы с базой и ответами бота.</li>
-                </ul>
-              </div>
-
-              <div class="block">
-                <h4>Технологии</h4>
-                <div class="chips">
-                  <span class="chip">TypeScript</span>
-                  <span class="chip">Cloudflare Workers</span>
-                  <span class="chip">Cloudflare D1 (SQLite)</span>
-                  <span class="chip">Cloudflare Cron Triggers</span>
-                  <span class="chip">Telegram Bot API (webhook)</span>
-                  <span class="chip">Gemini 2.5 Flash-Lite</span>
-                  <span class="chip">cheerio</span>
-                  <span class="chip">Wrangler</span>
-                  <span class="chip">Vitest + vitest-pool-workers</span>
-                </div>
-              </div>
-
-              <div class="block">
-                <h4>Выгода для бизнеса</h4>
-                <div class="biz">
-                  <span class="ico" aria-hidden="true">💰</span>
-                  <p>
-                    Работает полностью в облаке Cloudflare — 0$ затрат на серверы
-                    и администрирование, экономия на запросах к ИИ до 90% за счет
-                    умного кэширования в БД.
-                  </p>
-                </div>
-              </div>
-
-              <p class="note">
-                Парсинг расписания выполняется детерминированно, а LLM используется только для
-                диалоговых ответов пользователю — это экономит запросы к модели и делает данные
-                в базе предсказуемыми.
-              </p>
-
-              <div class="actions">
-                <a class="btn primary" href="https://t.me/LC_CL_NEW22072026_BOT" target="_blank" rel="noopener">
-                  <span class="ico" aria-hidden="true">✈</span>
-                  Открыть Telegram-бот
-                </a>
-                <a class="btn" href="https://liveclasses.ru/" target="_blank" rel="noopener">
-                  <span class="ico" aria-hidden="true">↗</span>
-                  Источник данных liveclasses.ru
-                </a>
-              </div>
-            </div>
-          </article>
-          <!-- 3 -->
-          <article class="project" id="project-3" aria-labelledby="project-3-title">
-            <div class="project-body">
-              <div class="project-head">
-                <span class="project-index" aria-hidden="true">3</span>
-                <h3 id="project-3-title">Kufar PC Monitor — мониторинг объявлений о компьютерах</h3>
-                <div class="badges">
-                  <span class="badge cloud">Backend-only</span>
-                  <span class="badge">Cloudflare D1</span>
-                  <span class="badge">Queues</span>
-                  <span class="badge">TypeScript</span>
-                </div>
-              </div>
-
-              <p>
-                <strong>Kufar PC Monitor</strong> — сервис мониторинга объявлений на Kufar
-                в категории «Компьютеры и системные блоки». Он регулярно собирает объявления,
-                сохраняет их в собственной базе данных, извлекает из текстов характеристики
-                компьютеров, формирует структурированное представление компонентов и в дальнейшем
-                оценивает соотношение цены и характеристик («цена/качество»), а также отслеживает
-                новые объявления и изменения существующих.
-              </p>
-
-              <p class="role">
-                Проект ориентирован прежде всего на автоматизированный сбор и последующую
-                аналитическую оценку предложений.
-              </p>
-
-              <div class="block">
-                <h4>Задачи проекта</h4>
-                <ul class="features">
-                  <li>Регулярно получать объявления Kufar.</li>
-                  <li>Сохранять их в собственной базе данных.</li>
-                  <li>Извлекать из объявлений характеристики компьютеров.</li>
-                  <li>Формировать структурированное представление компонентов.</li>
-                  <li>В дальнейшем оценивать соотношение цены и характеристик («цена/качество»).</li>
-                  <li>Отслеживать новые объявления и изменения существующих.</li>
-                </ul>
-              </div>
-
-              <div class="block">
-                <h4>Архитектура и поток обработки</h4>
-                <ul class="flow">
-                  <li>Kufar</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Collector Worker</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Cloudflare Queue</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Analyzer</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Parser</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Normalizer</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Evaluator</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>Cloudflare D1</li>
-                  <li class="arrow" aria-hidden="true">&rarr;</li>
-                  <li>REST API</li>
-                </ul>
-              </div>
-
-              <div class="block">
-                <h4>Реализовано</h4>
-                <ul class="features">
-                  <li>Извлечение характеристик ПК: CPU, GPU, RAM (объём и тип), SSD, HDD, материнская плата, блок питания и его мощность, корпус, кулер.</li>
-                  <li>Нормализация названий комплектующих и ведение каталога комплектующих с оценкой производительности и стоимости на вторичном рынке.</li>
-                  <li>Расчёт предварительной стоимости комплектующих и оценка <code class="path">completeness score</code>, <code class="path">price score</code>, <code class="path">risk score</code> и <code class="path">final score</code> с рекомендацией и перечнем причин.</li>
-                  <li>Таблицы Cloudflare D1: <code class="path">listings</code>, <code class="path">listing_components</code>, <code class="path">component_catalog</code>, <code class="path">price_observations</code>, <code class="path">evaluations</code>.</li>
-                  <li>Хранение исходного текста объявления (<code class="path">raw_text</code>) для повторного анализа и версионирование парсера через <code class="path">parser_version</code>.</li>
-                  <li>Отслеживание жизненного цикла объявления: <code class="path">first_seen_at</code>, <code class="path">last_seen_at</code>, <code class="path">status</code> — объявления не удаляются при исчезновении с Kufar.</li>
-                  <li>REST API для получения сохранённых объявлений и результатов оценки.</li>
-                  <li>Набор локальных <code class="path">.mjs</code>-скриптов для тестов, аудитов, backfill-операций и подготовительных расчётов по выгруженным данным.</li>
-                  <li>Тестовый runner <code class="path">test_runner.mjs</code>; проверка SQL и схемы локально через <code class="path">better-sqlite3</code>; typecheck через TypeScript.</li>
-                </ul>
-              </div>
-
-              <figure class="shot">
-                <a class="shot-link" href="kufar-pc-monitor.Console.jpg" target="_blank" rel="noopener">
-                  <img src="kufar-pc-monitor.Console.jpg"
-                       alt="Консоль Cloudflare D1 базы kufar-pc-monitor: таблица объявлений с ссылками, заголовками, ценами и распознанными характеристиками CPU, GPU, объёмом и типом RAM"
-                       loading="lazy" decoding="async" />
-                </a>
-                <figcaption>
-                  Консоль Cloudflare D1: объявления Kufar с полями «ссылка», «заголовок», «цена»
-                  и разнесёнными на составляющие характеристиками — процессор, видеокарта,
-                  объём и тип оперативной памяти. Нажмите на скриншот, чтобы открыть его в полном размере.
-                </figcaption>
-              </figure>
-
-              <div class="block">
-                <h4>Технологии</h4>
-                <div class="chips">
-                  <span class="chip">Cloudflare Workers</span>
-                  <span class="chip">Cloudflare D1 (SQLite)</span>
-                  <span class="chip">Cloudflare Queues</span>
-                  <span class="chip">Cloudflare Cron Triggers</span>
-                  <span class="chip">TypeScript</span>
-                  <span class="chip">Wrangler</span>
-                  <span class="chip">better-sqlite3</span>
-                  <span class="chip">локальные .mjs-скрипты</span>
-                  <span class="chip">test_runner.mjs</span>
-                </div>
-              </div>
-
-              <div class="block">
-                <h4>Выгода для бизнеса</h4>
-                <div class="biz">
-                  <span class="ico" aria-hidden="true">💰</span>
-                  <p>
-                    Автоматическое упорядочивание сотен объявлений в сутки: сортировка данных
-                    о комплектующих из разработанной системы помогает пользователю быстро
-                    отсеивать хлам и находить недооцененные лоты без расходов на платные
-                    сервера и нейросети.
-                  </p>
-                </div>
-              </div>
-
-              <p class="note">
-                Публичной ссылки у проекта нет: он развивается как backend-сервис, поэтому решение
-                о выборе оптимального варианта системного блока принималось на самостоятельной оценке
-                выгруженных текстов объявлений — цены и комплектующие разнесены во внутренней таблице
-                Cloudflare на составляющие — без разработки графической Frontend-части.
-                Ключевые архитектурные решения MVP: детерминированный парсер вместо LLM на каждой
-                операции, обычный HTTP-fetch вместо Browser Rendering, обязательное сохранение
-                исходного текста объявления для повторного анализа.
-              </p>
-
-              <div class="actions">
-                <span class="badge cloud">Backend-only — публичной ссылки нет</span>
-                <a class="btn" href="#stack">
-                  <span class="ico" aria-hidden="true">≡</span>
-                  Общий стек проектов
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4 -->
           <article class="project" id="project-4" aria-labelledby="project-4-title">
             <div class="project-body">
               <div class="project-head">
-                <span class="project-index" aria-hidden="true">4</span>
+                <span class="project-index" aria-hidden="true">1</span>
                 <h3 id="project-4-title">Кварта — лендинг мастерской по обжарке кофе</h3>
                 <div class="badges">
                   <span class="badge live">Live demo</span>
@@ -1077,12 +729,224 @@
             </div>
           </article>
 
-          <!-- 5 -->
+          <!-- 2 -->
+          <article class="project" id="project-2" aria-labelledby="project-2-title">
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-index" aria-hidden="true">2</span>
+                <h3 id="project-2-title">LiveClasses AI Agent — Telegram-бот расписания трансляций</h3>
+                <div class="badges">
+                  <span class="badge bot">Telegram bot</span>
+                  <span class="badge cloud">Cloudflare Workers</span>
+                  <span class="badge">Cron Triggers</span>
+                </div>
+              </div>
+
+              <p>
+                По заданному таймеру агент выполняет действие и сообщает информацию в Telegram:
+                раз в день он анализирует график бесплатных онлайн-трансляций на
+                <a href="https://liveclasses.ru/" target="_blank" rel="noopener">liveclasses.ru</a>,
+                забирает расписание трансляций к себе в базу данных, а дальше либо пользователь
+                спрашивает в боте о трансляциях, которые ему интересны, либо бот сам присылает
+                уведомление о начале трансляции за 15 минут до её начала.
+              </p>
+
+              <p class="role">
+                Схема решения: <strong>Backend в облаке на Cloudflare по таймеру &rarr; Frontend в Telegram-боте</strong>.
+                Пользовательского веб-интерфейса нет — весь фронтенд вынесен в Telegram-бота.
+              </p>
+
+              <div class="block">
+                <h4>Архитектура и поток данных</h4>
+                <ul class="flow">
+                  <li>Cloudflare Cron (23:55 МСК)</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Парсинг liveclasses.ru</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Cloudflare D1</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Telegram Bot (webhook)</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Ответы и уведомления</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Реализовано</h4>
+                <ul class="features">
+                  <li>Ежедневный сбор расписания бесплатных онлайн-трансляций на «завтра» по Cron <code class="path">55 20 * * *</code>: очистка таблицы <code class="path">broadcasts</code> и запись актуального графика.</li>
+                  <li>Планировщик каждую минуту по Cron <code class="path">* * * * *</code>: поиск трансляций, начинающихся ровно через 15 минут, и рассылка уведомлений всем подписчикам.</li>
+                  <li>Хранение данных в Cloudflare D1: таблица <code class="path">broadcasts</code> (название мастер-класса, время начала, автор, ссылка) и таблица <code class="path">users</code> (chat_id подписчиков).</li>
+                  <li>Telegram-бот как пользовательский фронтенд: приём обновлений через webhook и автоматическое сохранение <code class="path">chat_id</code> при первом обращении.</li>
+                  <li>Чат-бот отвечает на любые вопросы по расписанию: вопрос пользователя и контекст из D1 передаются в Gemini 2.5 Flash-Lite.</li>
+                  <li>Служебная команда «тест» — присылает случайное напоминание о трансляции для проверки генерации сообщений и выборки из БД.</li>
+                  <li>Конфигурация секретов и привязок: <code class="path">TELEGRAM_BOT_TOKEN</code>, <code class="path">GEMINI_API_KEY</code>, binding <code class="path">DB</code> для D1.</li>
+                  <li>Парсинг HTML расписания через cheerio: поиск блока «завтра» по заголовку расписания и извлечение названия, времени, автора и ссылки мастер-класса.</li>
+                  <li>Ручные точки запуска для отладки и повторного прогона: <code class="path">/trigger-parse</code> и <code class="path">/trigger-notify</code>; локальная разработка через <code class="path">wrangler dev</code> и ручной вызов Cron (<code class="path">/__scheduled</code>).</li>
+                  <li>Юнит-тесты на Vitest с пулом воркеров Cloudflare (<code class="path">@cloudflare/vitest-pool-workers</code>) для логики работы с базой и ответами бота.</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Технологии</h4>
+                <div class="chips">
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">Cloudflare Workers</span>
+                  <span class="chip">Cloudflare D1 (SQLite)</span>
+                  <span class="chip">Cloudflare Cron Triggers</span>
+                  <span class="chip">Telegram Bot API (webhook)</span>
+                  <span class="chip">Gemini 2.5 Flash-Lite</span>
+                  <span class="chip">cheerio</span>
+                  <span class="chip">Wrangler</span>
+                  <span class="chip">Vitest + vitest-pool-workers</span>
+                </div>
+              </div>
+
+              <div class="block">
+                <h4>Выгода для бизнеса</h4>
+                <div class="biz">
+                  <span class="ico" aria-hidden="true">💰</span>
+                  <p>
+                    Работает полностью в облаке Cloudflare — 0$ затрат на серверы
+                    и администрирование, экономия на запросах к ИИ до 90% за счет
+                    умного кэширования в БД.
+                  </p>
+                </div>
+              </div>
+
+              <p class="note">
+                Парсинг расписания выполняется детерминированно, а LLM используется только для
+                диалоговых ответов пользователю — это экономит запросы к модели и делает данные
+                в базе предсказуемыми.
+              </p>
+
+              <div class="actions">
+                <a class="btn primary" href="https://t.me/LC_CL_NEW22072026_BOT" target="_blank" rel="noopener">
+                  <span class="ico" aria-hidden="true">✈</span>
+                  Открыть Telegram-бот
+                </a>
+                <a class="btn" href="https://liveclasses.ru/" target="_blank" rel="noopener">
+                  <span class="ico" aria-hidden="true">↗</span>
+                  Источник данных liveclasses.ru
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="project" id="project-1" aria-labelledby="project-1-title">
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-index" aria-hidden="true">3</span>
+                <h3 id="project-1-title">YouTube Summarizer</h3>
+                <div class="badges">
+                  <span class="badge live">Live demo</span>
+                  <span class="badge">Next.js</span>
+                  <span class="badge">Gemini 2.5 Flash</span>
+                </div>
+              </div>
+
+              <p>
+                Веб-сервис суммаризации YouTube-видео: пользователь вставляет ссылку на ролик,
+                сервис получает субтитры видео через сервис <strong>Supadata</strong> и на их основе
+                формирует подытоженное содержание этого видео с помощью модели
+                <strong>Gemini 2.5 Flash</strong>.
+              </p>
+
+              <div class="block">
+                <h4>Как это работает</h4>
+                <ul class="flow">
+                  <li>Ссылка на YouTube</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Supadata: субтитры</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Gemini 2.5 Flash</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Краткое содержание + ключевые моменты</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Реализовано</h4>
+                <ul class="features">
+                  <li>Разбор ссылок разных форматов (<code class="path">youtube.com/watch</code>, <code class="path">youtu.be</code>) с извлечением идентификатора видео.</li>
+                  <li>Получение субтитров через Supadata API с таймаутом 30 секунд и поддержкой разных форматов ответа (строка или массив сегментов).</li>
+                  <li>Промпт, требующий строгий JSON: краткое содержание (до 50 слов) и ключевые моменты с временны́ми метками.</li>
+                  <li>Повторные попытки при перегрузке модели (ошибка 503) с экспоненциальной задержкой.</li>
+                  <li>Защищённый JWT-токеном API-эндпоинт <code class="path">/api/summarize</code> (часть системы аккаунтов) и служебный <code class="path">/api/status</code>.</li>
+                  <li>Юнит-тесты на Vitest и аналитика Vercel Analytics.</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Реализовано, но не активировано в текущем демо</h4>
+                <ul class="features inactive">
+                  <li><span class="pill">не активно</span>Регистрация и вход через Supabase: 5 кредитов при первом обращении и списание 1 кредита за успешный запрос суммаризации.</li>
+                  <li><span class="pill">не активно</span>История суммаризаций пользователя в базе данных и отображение остатка кредитов в интерфейсе.</li>
+                </ul>
+                <p class="block-hint">
+                  Функционал реализован в кодовой базе (Supabase Auth, таблицы
+                  <code class="path">profiles</code> и <code class="path">user_summaries</code>,
+                  проверка JWT в API), но в текущем демо намеренно отключён — чтобы наглядно
+                  показать работоспособность сервиса без регистрации. В самом интерфейсе это
+                  заявлено бейджами «Бесплатно», «Без регистрации», «Любой язык видео».
+                </p>
+              </div>
+
+              <div class="block">
+                <h4>Технологии</h4>
+                <div class="chips">
+                  <span class="chip">Next.js 15</span>
+                  <span class="chip">React 18</span>
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">Tailwind CSS 4</span>
+                  <span class="chip">Radix UI</span>
+                  <span class="chip">Supabase (Auth + Postgres)</span>
+                  <span class="chip">Supadata JS SDK</span>
+                  <span class="chip">Google Generative AI — Gemini 2.5 Flash</span>
+                  <span class="chip">Vercel</span>
+                  <span class="chip">Vitest</span>
+                </div>
+              </div>
+
+              <div class="block">
+                <h4>Выгода для бизнеса</h4>
+                <div class="biz">
+                  <span class="ico" aria-hidden="true">💰</span>
+                  <p>
+                    Хостинг — бесплатный тариф Vercel, ИИ — дешёвая модель Gemini Flash:
+                    себестоимость одного саммари — доли цента вместо десятков минут просмотра видео,
+                    а кредитная система ограничивает расходы и готова к монетизации.
+                  </p>
+                </div>
+              </div>
+
+              <p class="note">
+                Сервис в текущем демо работает <strong>без регистрации</strong>: вход в аккаунт
+                и списание кредитов не активированы, чтобы можно было сразу проверить суммаризацию.
+                Код системы аккаунтов и истории запросов остаётся в проекте и включается
+                активацией соответствующих проверок.
+              </p>
+
+              <div class="actions">
+                <a class="btn primary" href="https://you-tube-summarizer-six.vercel.app/" target="_blank" rel="noopener">
+                  <span class="ico" aria-hidden="true">▶</span>
+                  Открыть демо
+                </a>
+                <a class="btn" href="#stack">
+                  <span class="ico" aria-hidden="true">≡</span>
+                  Общий стек проектов
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 -->
           <article class="project" id="project-5" aria-labelledby="project-5-title">
             <div class="project-body">
               <div class="project-head">
-                <span class="project-index" aria-hidden="true">5</span>
-                <h3 id="project-5-title">Kufar Computer Services Monitor — поиск заказов на компьютерные услуги</h3>
+                <span class="project-index" aria-hidden="true">4</span>
+                <h3 id="project-5-title">Computer Services Monitor — поиск заказов на компьютерные услуги</h3>
                 <div class="badges">
                   <span class="badge cloud">Cloudflare Workers</span>
                   <span class="badge bot">Telegram</span>
@@ -1090,7 +954,7 @@
               </div>
 
               <p>
-                Сервис отслеживает объявления о создании сайтов и других компьютерных услугах на Kufar.
+                Сервис отслеживает объявления о создании сайтов и других компьютерных услугах.
                 Он отличает запросы клиентов от предложений исполнителей и присылает в Telegram
                 подходящие заказы с описанием, ценой (если указана) и ссылкой на объявление.
               </p>
@@ -1098,7 +962,7 @@
               <div class="block">
                 <h4>Как это работает</h4>
                 <ul class="flow">
-                  <li>Kufar API</li>
+                  <li>Объявления</li>
                   <li class="arrow" aria-hidden="true">&rarr;</li>
                   <li>Сбор по расписанию</li>
                   <li class="arrow" aria-hidden="true">&rarr;</li>
@@ -1130,7 +994,6 @@
                   <span class="chip">Cloudflare Cron Triggers</span>
                   <span class="chip">Cloudflare Queues</span>
                   <span class="chip">Cloudflare D1 (SQLite)</span>
-                  <span class="chip">Kufar API</span>
                   <span class="chip">Telegram Bot API</span>
                   <span class="chip">Wrangler</span>
                   <span class="chip">Vitest</span>
@@ -1146,6 +1009,145 @@
               </div>
 
               <div class="actions">
+                <a class="btn" href="#stack">
+                  <span class="ico" aria-hidden="true">≡</span>
+                  Общий стек проектов
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="project" id="project-3" aria-labelledby="project-3-title">
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-index" aria-hidden="true">5</span>
+                <h3 id="project-3-title">Kufar PC Monitor — мониторинг объявлений о компьютерах</h3>
+                <div class="badges">
+                  <span class="badge cloud">Backend-only</span>
+                  <span class="badge">Cloudflare D1</span>
+                  <span class="badge">Queues</span>
+                  <span class="badge">TypeScript</span>
+                </div>
+              </div>
+
+              <p>
+                <strong>Kufar PC Monitor</strong> — сервис мониторинга объявлений на Kufar
+                в категории «Компьютеры и системные блоки». Он регулярно собирает объявления,
+                сохраняет их в собственной базе данных, извлекает из текстов характеристики
+                компьютеров, формирует структурированное представление компонентов и в дальнейшем
+                оценивает соотношение цены и характеристик («цена/качество»), а также отслеживает
+                новые объявления и изменения существующих.
+              </p>
+
+              <p class="role">
+                Проект ориентирован прежде всего на автоматизированный сбор и последующую
+                аналитическую оценку предложений.
+              </p>
+
+              <div class="block">
+                <h4>Задачи проекта</h4>
+                <ul class="features">
+                  <li>Регулярно получать объявления Kufar.</li>
+                  <li>Сохранять их в собственной базе данных.</li>
+                  <li>Извлекать из объявлений характеристики компьютеров.</li>
+                  <li>Формировать структурированное представление компонентов.</li>
+                  <li>В дальнейшем оценивать соотношение цены и характеристик («цена/качество»).</li>
+                  <li>Отслеживать новые объявления и изменения существующих.</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Архитектура и поток обработки</h4>
+                <ul class="flow">
+                  <li>Kufar</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Collector Worker</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Cloudflare Queue</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Analyzer</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Parser</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Normalizer</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Evaluator</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>Cloudflare D1</li>
+                  <li class="arrow" aria-hidden="true">&rarr;</li>
+                  <li>REST API</li>
+                </ul>
+              </div>
+
+              <div class="block">
+                <h4>Реализовано</h4>
+                <ul class="features">
+                  <li>Извлечение характеристик ПК: CPU, GPU, RAM (объём и тип), SSD, HDD, материнская плата, блок питания и его мощность, корпус, кулер.</li>
+                  <li>Нормализация названий комплектующих и ведение каталога комплектующих с оценкой производительности и стоимости на вторичном рынке.</li>
+                  <li>Расчёт предварительной стоимости комплектующих и оценка <code class="path">completeness score</code>, <code class="path">price score</code>, <code class="path">risk score</code> и <code class="path">final score</code> с рекомендацией и перечнем причин.</li>
+                  <li>Таблицы Cloudflare D1: <code class="path">listings</code>, <code class="path">listing_components</code>, <code class="path">component_catalog</code>, <code class="path">price_observations</code>, <code class="path">evaluations</code>.</li>
+                  <li>Хранение исходного текста объявления (<code class="path">raw_text</code>) для повторного анализа и версионирование парсера через <code class="path">parser_version</code>.</li>
+                  <li>Отслеживание жизненного цикла объявления: <code class="path">first_seen_at</code>, <code class="path">last_seen_at</code>, <code class="path">status</code> — объявления не удаляются при исчезновении с Kufar.</li>
+                  <li>REST API для получения сохранённых объявлений и результатов оценки.</li>
+                  <li>Набор локальных <code class="path">.mjs</code>-скриптов для тестов, аудитов, backfill-операций и подготовительных расчётов по выгруженным данным.</li>
+                  <li>Тестовый runner <code class="path">test_runner.mjs</code>; проверка SQL и схемы локально через <code class="path">better-sqlite3</code>; typecheck через TypeScript.</li>
+                </ul>
+              </div>
+
+              <figure class="shot">
+                <a class="shot-link" href="kufar-pc-monitor.Console.jpg" target="_blank" rel="noopener">
+                  <img src="kufar-pc-monitor.Console.jpg"
+                       alt="Консоль Cloudflare D1 базы kufar-pc-monitor: таблица объявлений с ссылками, заголовками, ценами и распознанными характеристиками CPU, GPU, объёмом и типом RAM"
+                       loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  Консоль Cloudflare D1: объявления Kufar с полями «ссылка», «заголовок», «цена»
+                  и разнесёнными на составляющие характеристиками — процессор, видеокарта,
+                  объём и тип оперативной памяти. Нажмите на скриншот, чтобы открыть его в полном размере.
+                </figcaption>
+              </figure>
+
+              <div class="block">
+                <h4>Технологии</h4>
+                <div class="chips">
+                  <span class="chip">Cloudflare Workers</span>
+                  <span class="chip">Cloudflare D1 (SQLite)</span>
+                  <span class="chip">Cloudflare Queues</span>
+                  <span class="chip">Cloudflare Cron Triggers</span>
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">Wrangler</span>
+                  <span class="chip">better-sqlite3</span>
+                  <span class="chip">локальные .mjs-скрипты</span>
+                  <span class="chip">test_runner.mjs</span>
+                </div>
+              </div>
+
+              <div class="block">
+                <h4>Выгода для бизнеса</h4>
+                <div class="biz">
+                  <span class="ico" aria-hidden="true">💰</span>
+                  <p>
+                    Автоматическое упорядочивание сотен объявлений в сутки: сортировка данных
+                    о комплектующих из разработанной системы помогает пользователю быстро
+                    отсеивать хлам и находить недооцененные лоты без расходов на платные
+                    сервера и нейросети.
+                  </p>
+                </div>
+              </div>
+
+              <p class="note">
+                Публичной ссылки у проекта нет: он развивается как backend-сервис, поэтому решение
+                о выборе оптимального варианта системного блока принималось на самостоятельной оценке
+                выгруженных текстов объявлений — цены и комплектующие разнесены во внутренней таблице
+                Cloudflare на составляющие — без разработки графической Frontend-части.
+                Ключевые архитектурные решения MVP: детерминированный парсер вместо LLM на каждой
+                операции, обычный HTTP-fetch вместо Browser Rendering, обязательное сохранение
+                исходного текста объявления для повторного анализа.
+              </p>
+
+              <div class="actions">
+                <span class="badge cloud">Backend-only — публичной ссылки нет</span>
                 <a class="btn" href="#stack">
                   <span class="ico" aria-hidden="true">≡</span>
                   Общий стек проектов
@@ -1170,7 +1172,7 @@
             <p>
               Workers (serverless-выполнение), D1 как SQLite-совместимая база,
               Queues для асинхронной обработки и Cron Triggers как таймер.
-              Используется в Telegram-агенте расписания и в обоих проектах мониторинга Kufar.
+              Используется в Telegram-агенте расписания, мониторинге объявлений о ПК и поиске заказов на компьютерные услуги.
             </p>
           </div>
           <div class="stack-card">
@@ -1275,7 +1277,7 @@
     <div class="wrap row">
       <a class="contact-link" href="https://t.me/neiro_fatum" target="_blank" rel="noopener">Telegram · @neiro_fatum</a>
       <p style="margin:0">
-        Проекты портфолио: YouTube Summarizer, LiveClasses AI Agent, Kufar PC Monitor, «Кварта» и Kufar Computer Services Monitor.
+        Проекты портфолио: «Кварта», LiveClasses AI Agent, YouTube Summarizer, Computer Services Monitor и Kufar PC Monitor.
       </p>
       <p style="margin:0">
         Статическая страница без сборки и внешних зависимостей — файл
